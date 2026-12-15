@@ -17,6 +17,12 @@ export function printTime(date: string) {
   return parsed ? parsed.toLocaleString(navigator.language, { hour: '2-digit', minute: '2-digit' }) : ''
 }
 
+export function printDate(date: string) {
+  const parsed = parseWallClock(date)
+
+  return parsed ? parsed.toLocaleString(navigator.language, { day: 'numeric', month: 'numeric', year: 'numeric' }) : ''
+}
+
 export function printDateTime(date: string) {
   const parsed = parseWallClock(date)
 
