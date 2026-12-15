@@ -21,6 +21,8 @@ export class CModal extends LitElement {
 
   @query('dialog') _dialog!: HTMLDialogElement
 
+  private _closeTimer?: number
+
   private _channel = new ChannelController(
     this,
     () => this.channel,
@@ -63,6 +65,10 @@ export class CModal extends LitElement {
   }
 
   showModal(template: HTMLTemplateElement | undefined = undefined) {
+    // Reopening while the close animation runs keeps the dialog open: the
+    // pending close must not shut the modal that is being shown now.
+    this._cancelPendingClose()
+
     if (template) {
       this.innerHTML = ''
       this.appendChild(template.content.cloneNode(true))
@@ -70,13 +76,16 @@ export class CModal extends LitElement {
 
     this._syncA11yReferences()
 
-    this._dialog.showModal()
+    if (!this._dialog.open) this._dialog.showModal()
   }
 
   closeModal() {
+    if (!this._dialog.open || this._closeTimer !== undefined) return
+
     this._dialog.classList.add('is-closing')
 
-    setTimeout(() => {
+    this._closeTimer = window.setTimeout(() => {
+      this._closeTimer = undefined
       this._dialog.close()
       this._dialog.classList.remove('is-closing')
     }, 201)
@@ -84,22 +93,34 @@ export class CModal extends LitElement {
     this.dispatchEvent(new CustomEvent('modal-close', { bubbles: true, composed: true }))
   }
 
-  private _syncA11yReferences() {
-    const titleElement = this.querySelector('[slot="title"]') as HTMLElement | null
-    const descriptionElement = this.querySelector('[slot="description"]') as HTMLElement | null
+  private _cancelPendingClose() {
+    if (this._closeTimer === undefined) return
 
-    this._setA11yElement('title', titleElement)
-    this._setA11yElement('description', descriptionElement)
+    window.clearTimeout(this._closeTimer)
+    this._closeTimer = undefined
+    this._dialog.classList.remove('is-closing')
   }
 
-  private _setA11yElement(type: string, element: HTMLElement | null) {
-    if (element) {
-      const id = `${this.id}-${type}`
+  // The title names the dialog and the description describes it. Both live in
+  // the light DOM while the dialog lives in the shadow root, where an id
+  // reference would not resolve, so they are linked as element references.
+  // Browsers without ARIA element reflection get the title text as aria-label.
+  private _syncA11yReferences() {
+    const title = this.querySelector<HTMLElement>('[slot="title"]')
+    const description = this.querySelector<HTMLElement>('[slot="description"]')
 
-      element.id = id
-      this._dialog.setAttribute('aria-describedby', id)
+    if ('ariaLabelledByElements' in Element.prototype) {
+      this._dialog.ariaLabelledByElements = title ? [title] : null
+      this._dialog.ariaDescribedByElements = description ? [description] : null
+      return
+    }
+
+    const label = title?.textContent?.trim()
+
+    if (label) {
+      this._dialog.setAttribute('aria-label', label)
     } else {
-      this._dialog.removeAttribute('aria-describedby')
+      this._dialog.removeAttribute('aria-label')
     }
   }
 }
