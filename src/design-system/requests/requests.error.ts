@@ -16,3 +16,15 @@ export class StaleResponseError extends Error {
     this.name = 'StaleResponseError'
   }
 }
+
+// The request took longer than the transport timeout. Unlike an abort asked
+// for by the caller, it is a failure the user has to see.
+export class TimeoutError extends Error {
+  readonly timeoutMs: number
+
+  constructor(timeoutMs: number) {
+    super('La petición ha tardado demasiado. Inténtalo de nuevo.')
+    this.name = 'TimeoutError'
+    this.timeoutMs = timeoutMs
+  }
+}

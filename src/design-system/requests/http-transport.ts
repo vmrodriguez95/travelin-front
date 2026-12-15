@@ -1,4 +1,4 @@
-import { HttpError } from './requests.error.ts'
+import { HttpError, TimeoutError } from './requests.error.ts'
 import type { HttpTransportOptions, TransportRequestInit } from './requests.types.ts'
 
 // The one place a request goes through the network. Every client builds on
@@ -19,10 +19,16 @@ export abstract class HttpTransport {
 
   // Runs the fetch with a timeout, forwarding the caller's abort signal if
   // any. A non-2xx answer becomes an HttpError carrying the server message
-  // when the body has one.
+  // when the body has one, and running out of time a TimeoutError (an abort
+  // asked for by the caller stays an AbortError). An empty or non-JSON body
+  // (a 204 after a DELETE, for instance) resolves to null.
   protected async request<T>(url: string | URL, init: TransportRequestInit, signal?: AbortSignal): Promise<T> {
     const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), this.timeoutMs)
+    let timedOut = false
+    const timeout = setTimeout(() => {
+      timedOut = true
+      controller.abort()
+    }, this.timeoutMs)
 
     const onAbort = () => controller.abort()
     if (signal) {
@@ -44,12 +50,26 @@ export abstract class HttpTransport {
         throw new HttpError(response.status, await this._getErrorMessage(response))
       }
 
-      return await response.json() as T
+      return await this._parseBody(response) as T
+
+    } catch (error: unknown) {
+      if (timedOut && !signal?.aborted) throw new TimeoutError(this.timeoutMs)
+
+      throw error
 
     } finally {
       clearTimeout(timeout)
       signal?.removeEventListener('abort', onAbort)
     }
+  }
+
+  private async _parseBody(response: Response): Promise<unknown> {
+    const isJson = response.headers.get('content-type')?.includes('json') ?? false
+    const text = await response.text()
+
+    if (!isJson || !text.trim()) return null
+
+    return JSON.parse(text)
   }
 
   private async _getErrorMessage(response: Response): Promise<string> {
