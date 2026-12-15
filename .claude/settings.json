@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(component-creator)",
+      "Skill(pdf-vendor-profile)",
+      "Bash(node .claude/skills/pdf-vendor-profile/scripts/inspect.mjs *)",
+      "Bash(node .claude/skills/pdf-vendor-profile/scripts/verify.mjs *)",
+      "Bash(pnpm exec tsc --noEmit)",
+      "Bash(pnpm build:ds)",
+      "Bash(pnpm build:web)"
+    ]
+  }
+}
