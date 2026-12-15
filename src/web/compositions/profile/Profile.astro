@@ -1,4 +1,5 @@
 ---
+import { SIMULATOR_ROUTES as routes, SIMULATED_FORM_METHOD } from '@web/utils/navigation.utils'
 import AppMenu from '@web/components/AppMenu.astro'
 const { id, data } = Astro.props
 
@@ -7,7 +8,7 @@ const finalData = JSON.stringify(data)
 
 <section class="u-grid-main u-bg--dark" data-component>
   <div class="u-grid-main--sidebar">
-    <AppMenu />
+    <AppMenu active="profile" />
   </div>
   <div class="u-grid-main--main">
     <div class="ti-profile u-grid">
@@ -19,7 +20,7 @@ const finalData = JSON.stringify(data)
         </div>
       </div>
       <div class="u-flex u-flex--align--center u-flex--justify--end u-col-4 u-col-md-3">
-        <a href="/profile/edit" class="u-margin--right--s">
+        <a href={routes.profileEdit} class="u-margin--right--s">
           <e-button color="dark" title="Editar perfil">
             <e-icon icon="edit" size="m"></e-icon>
           </e-button>
@@ -31,7 +32,7 @@ const finalData = JSON.stringify(data)
           <template>
             <h2 slot="title">Cerrar sesión</h2>
             <p slot="description">¿Estás seguro de que seas cerrar sesión?</p>
-            <c-form action="" method="post" data={ finalData } submitLabel="Cerrar sesión" empty></c-form>
+            <c-form action={routes.login} method={SIMULATED_FORM_METHOD} data={ finalData } submitLabel="Cerrar sesión" empty></c-form>
           </template>
         </e-modal-trigger>
         <e-button color="dark">Compartir perfil</e-button>
@@ -71,7 +72,7 @@ const finalData = JSON.stringify(data)
         <div class="ti-profile__section">
           <div class="u-flex u-flex--align--center u-flex--justify--between">
             <h2 class="ti-profile__title">Logros</h2>
-            <a class="u-link" href="#">Ver todos</a>
+            <a class="u-link" href={routes.achievements}>Ver todos</a>
           </div>
           <div class="ti-home__achievements">
             <e-achievement icon="diamond" actual="1" total="1" color="white">
@@ -97,9 +98,9 @@ const finalData = JSON.stringify(data)
         <div class="ti-profile__section">
           <div class="u-flex u-flex--align--center u-flex--justify--between">
             <h2 class="ti-profile__title">Últimos viajes</h2>
-            <a class="u-link" href="#">Ver todos</a>
+            <a class="u-link" href={routes.tripList}>Ver todos</a>
           </div>
-          <a href="#" class="u-link--no-underline">
+          <a href={routes.itinerary} class="u-link--no-underline">
             <c-card-progress animated class="u-margin--bottom--s" value="65" total="100">
               <img slot="image" src="https://dynamic-media.tacdn.com/media/photo-o/30/4c/52/8e/caption.jpg?w=2400&h=-1&s=1" alt="Imagen sobre Tailandia" width="80" height="80" />
               <p slot="title">Tailandia</p>
@@ -107,7 +108,7 @@ const finalData = JSON.stringify(data)
               <p slot="status">Activo</p>
             </c-card-progress>
           </a>
-          <a href="#" class="u-link--no-underline">
+          <a href={routes.itinerary} class="u-link--no-underline">
             <c-card-progress animated class="u-margin--bottom--s" value="100" total="100">
               <img slot="image" src="https://www.travual.com/userfiles/fotos/monument-valley_4869_l.jpg" alt="Imagen sobre West Coast" width="80" height="80" />
               <p slot="title">West Coast</p>
@@ -115,7 +116,7 @@ const finalData = JSON.stringify(data)
               <p slot="status">Completado</p>
             </c-card-progress>
           </a>
-          <a href="#" class="u-link--no-underline">
+          <a href={routes.itinerary} class="u-link--no-underline">
             <c-card-progress animated value="100" total="100">
               <img slot="image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Machu_Picchu%2C_Peru_%282018%29.jpg/1280px-Machu_Picchu%2C_Peru_%282018%29.jpg" alt="Imagen sobre Perú" width="80" height="80" />
               <p slot="title">Perú</p>
@@ -125,7 +126,10 @@ const finalData = JSON.stringify(data)
           </a>
         </div>
         <div class="ti-profile__section">
-          <h2 class="ti-profile__title">Ranking</h2>
+          <div class="u-flex u-flex--align--center u-flex--justify--between">
+            <h2 class="ti-profile__title">Ranking</h2>
+            <a class="u-link" href={routes.friends}>Ver amigos</a>
+          </div>
           <ul class="u-bg--light u-border--radius--xl u-padding--s u-list--reset">
             <li class="u-flex u-flex--align--center u-margin--bottom--s u-padding--s u-border--radius--xl u-bg--primary-overlay u-border--primary">
               <p class="u-text--xl u-color--text-light u-margin--vertical--none u-margin--right--m">1</p>

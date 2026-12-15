@@ -1,4 +1,5 @@
 ---
+import { SIMULATOR_ROUTES as routes } from '@web/utils/navigation.utils'
 import AppMenu from '@web/components/AppMenu.astro'
 import type { Notification } from '@ds/components/c-notifications-list/c-notifications-list.types.ts'
 
@@ -75,10 +76,10 @@ const notifications: Notification[] = [
 
 <section class="u-grid-main u-bg--dark" data-component>
   <div class="u-grid-main--sidebar">
-    <AppMenu />
+    <AppMenu active="home" />
   </div>
   <div class="u-grid-main--main">
-    <c-header heading="Notificaciones" url="#" backA11y="Volver atrás"></c-header>
+    <c-header heading="Notificaciones" url={routes.home} backA11y="Volver atrás"></c-header>
     <div class="ti-notifications">
       <c-filter filters={ filters } api="/api/notifications.json" placeholder="Busca una notificación"></c-filter>
       <c-notifications-list>

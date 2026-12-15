@@ -1,4 +1,5 @@
 ---
+import { SIMULATOR_ROUTES as routes, SIMULATED_FORM_METHOD } from '@web/utils/navigation.utils'
 import AppMenu from '@web/components/AppMenu.astro'
 import { getCurrencies } from '@web/utils/form.utils.ts'
 import { withFormA11yDefaults } from '@web/utils/form.server.ts'
@@ -29,10 +30,10 @@ const voucherStatus = {
 
 <section id={id} class="u-grid-main u-bg--dark" data-component>
   <div class="u-grid-main--sidebar">
-    <AppMenu />
+    <AppMenu active="trips" />
   </div>
   <div class="u-grid-main--main">
-    <c-header heading="Añadir Transporte" url="#" backA11y="Volver atrás"></c-header>
+    <c-header heading="Añadir Transporte" url={routes.poiList} backA11y="Volver atrás"></c-header>
     <div class="ti-form u-grid">
       <div class="u-col-4 u-col-md-2"></div>
       <div class="u-col-4 u-col-md-8">
@@ -45,7 +46,7 @@ const voucherStatus = {
             </c-voucher-reader>
           </div>
           <div data-label="Manual">
-            <c-form action="/" method="POST" data={finalData} submitLabel="Añadir Transporte" enctype="multipart/form-data" channel={channel}></c-form>
+            <c-form action={routes.poiList} method={SIMULATED_FORM_METHOD} data={finalData} submitLabel="Añadir Transporte" enctype="multipart/form-data" channel={channel}></c-form>
           </div>
         </c-tabs>
       </div>

@@ -1,10 +1,11 @@
 ---
+import { SIMULATOR_ROUTES as routes } from '@web/utils/navigation.utils'
 import AppMenu from '@web/components/AppMenu.astro'
 ---
 
 <section class="u-grid-main u-bg--dark" data-component>
   <aside class="u-grid-main--sidebar">
-    <AppMenu />
+    <AppMenu active="home" />
   </aside>
   <div class="u-grid-main--main">
     <div class="u-grid ti-home">
@@ -16,12 +17,12 @@ import AppMenu from '@web/components/AppMenu.astro'
             <p class="u-text--m u-color--text-light u-margin--none">Ready for your next adventure?</p>
           </div>
         </div>
-        <a class="ti-home__link" href="#">
+        <a class="ti-home__link" href={routes.notifications} title="Ir a notificaciones">
           <e-icon icon="bell" size="l"></e-icon>
         </a>
         <div class="ti-home__actions">
-          <e-button class="ti-home__button">Añadir viaje</e-button>
-          <e-button class="ti-home__button" color="dark">Guardar POI</e-button>
+          <a href={routes.newTrip}><e-button class="ti-home__button">Añadir viaje</e-button></a>
+          <a href={routes.newPoi}><e-button class="ti-home__button" color="dark">Guardar POI</e-button></a>
         </div>
       </div>
       <div class="ti-home__stats u-col-4 u-col-md-12">
@@ -42,9 +43,9 @@ import AppMenu from '@web/components/AppMenu.astro'
         <div class="ti-home__section">
           <div class="u-flex u-flex--align--center u-flex--justify--between">
             <h2 class="ti-home__title">Viajes recientes</h2>
-            <a class="u-link" href="#">Ver todos</a>
+            <a class="u-link" href={routes.tripList}>Ver todos</a>
           </div>
-          <a href="#" class="u-link--no-underline">
+          <a href={routes.itinerary} class="u-link--no-underline">
             <c-card-progress animated class="u-margin--bottom--s" value="65" total="100">
               <img slot="image" src="https://dynamic-media.tacdn.com/media/photo-o/30/4c/52/8e/caption.jpg?w=2400&h=-1&s=1" alt="Imagen sobre Tailandia" width="80" height="80" />
               <p slot="title">Tailandia</p>
@@ -52,7 +53,7 @@ import AppMenu from '@web/components/AppMenu.astro'
               <p slot="status">Activo</p>
             </c-card-progress>
           </a>
-          <a href="#" class="u-link--no-underline">
+          <a href={routes.itinerary} class="u-link--no-underline">
             <c-card-progress animated class="u-margin--bottom--s" value="100" total="100">
               <img slot="image" src="https://1000sitiosquever.com/public/images/supima-402-petra.X91.jpg" alt="Imagen sobre Jordania" width="80" height="80" />
               <p slot="title">Jordania</p>
@@ -60,7 +61,7 @@ import AppMenu from '@web/components/AppMenu.astro'
               <p slot="status">Completado</p>
             </c-card-progress>
           </a>
-          <a href="#" class="u-link--no-underline">
+          <a href={routes.itinerary} class="u-link--no-underline">
             <c-card-progress animated class="u-margin--bottom--s" value="100" total="100">
               <img slot="image" src="https://www.travual.com/userfiles/fotos/monument-valley_4869_l.jpg" alt="Imagen sobre West Coast" width="80" height="80" />
               <p slot="title">West Coast</p>
@@ -68,7 +69,7 @@ import AppMenu from '@web/components/AppMenu.astro'
               <p slot="status">Completado</p>
             </c-card-progress>
           </a>
-          <a href="#" class="u-link--no-underline">
+          <a href={routes.itinerary} class="u-link--no-underline">
             <c-card-progress animated value="100" total="100">
               <img slot="image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Machu_Picchu%2C_Peru_%282018%29.jpg/1280px-Machu_Picchu%2C_Peru_%282018%29.jpg" alt="Imagen sobre Perú" width="80" height="80" />
               <p slot="title">Perú</p>
@@ -80,7 +81,7 @@ import AppMenu from '@web/components/AppMenu.astro'
         <div class="ti-home__section">
           <div class="u-flex u-flex--align--center u-flex--justify--between">
             <h2 class="ti-home__title">Logros</h2>
-            <a class="u-link" href="#">Ver todos</a>
+            <a class="u-link" href={routes.achievements}>Ver todos</a>
           </div>
           <div class="ti-home__achievements">
             <e-achievement icon="diamond" actual="1" total="1" color="white">
@@ -105,11 +106,13 @@ import AppMenu from '@web/components/AppMenu.astro'
       <div class="ti-home__column u-col-4 u-col-md-12 u-col-xl-6">
         <div class="ti-home__section">
           <h2 class="ti-home__title u-margin--bottom--m u-margin--top--none">Próximo destino</h2>
-          <c-card-image image="https://loremflickr.com/800/600/japan" name="Japón"></c-card-image>
+          <a href={routes.itinerary} class="u-link--no-underline">
+            <c-card-image image="https://loremflickr.com/800/600/japan" name="Japón"></c-card-image>
+          </a>
         </div>
         <div class="ti-home__section">
           <h2 class="ti-home__title u-margin--top--none u-margin--bottom--m">Pasaporte</h2>
-          <a href="#">
+          <a href={routes.passport} title="Ir al pasaporte">
             <div class="ti-home__box">
               <img class="u-image--responsive" src="/images/world.png" alt="Imagen del mapa del mundo" width="850" height="550" />
             </div>

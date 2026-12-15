@@ -1,4 +1,5 @@
 ---
+import { SIMULATOR_ROUTES as routes } from '@web/utils/navigation.utils'
 import AppMenu from '@web/components/AppMenu.astro'
 
 interface GlobeFeature {
@@ -24,10 +25,10 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
 
 <section class="u-grid-main u-bg--dark" data-component>
   <aside class="u-grid-main--sidebar">
-    <AppMenu />
+    <AppMenu active="home" />
   </aside>
   <div class="u-grid-main--main">
-    <c-header heading="Pasaporte" url="#" backA11y="Volver atrás"></c-header>
+    <c-header heading="Pasaporte" url={routes.home} backA11y="Volver atrás"></c-header>
     <div class="u-grid ti-passport">
       <div class="u-col-4 u-col-md-12 u-col-xl-6 ti-passport__summary">
         <c-globe data={countries} countries={countryNames} errorMessage="Ocurrió un error al cargar el mapa interactivo. Por favor, compruebe en los ajustes de su navegador que WEbGL o la aceleración por hardware está habilitado para poder verlo. Si está desactívelo, reinicie el navegador y vuelva a activarlo."></c-globe>
@@ -51,7 +52,7 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
       </div>
       <div class="u-col-4 u-col-md-12 u-col-xl-6 ti-passport__trips">
         <h2 class="u-text--l u-color--text-light u-margin--top--none u-margin--bottom--m">2026</h2>
-        <a href="#" class="u-link--no-underline">
+        <a href={routes.itinerary} class="u-link--no-underline">
           <c-card-progress animated class="u-margin--bottom--s" progress="65">
             <img slot="image" src="https://dynamic-media.tacdn.com/media/photo-o/30/4c/52/8e/caption.jpg?w=2400&h=-1&s=1" alt="Imagen sobre Tailandia" width="80" height="80" />
             <p slot="title">Tailandia</p>
@@ -59,7 +60,7 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
             <p slot="status">Activo</p>
           </c-card-progress>
         </a>
-        <a href="#" class="u-link--no-underline">
+        <a href={routes.itinerary} class="u-link--no-underline">
           <c-card-progress animated class="u-margin--bottom--s" progress="100">
             <img slot="image" src="https://www.travual.com/userfiles/fotos/monument-valley_4869_l.jpg" alt="Imagen sobre West Coast" width="80" height="80" />
             <p slot="title">West Coast</p>
@@ -67,7 +68,7 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
             <p slot="status">Completado</p>
           </c-card-progress>
         </a>
-        <a href="#" class="u-link--no-underline">
+        <a href={routes.itinerary} class="u-link--no-underline">
           <c-card-progress animated class="u-margin--bottom--s" progress="100">
             <img slot="image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Machu_Picchu%2C_Peru_%282018%29.jpg/1280px-Machu_Picchu%2C_Peru_%282018%29.jpg" alt="Imagen sobre Perú" width="80" height="80" />
             <p slot="title">Perú</p>
@@ -76,7 +77,7 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
           </c-card-progress>
         </a>
         <h2 class="u-text--l u-color--text-light u-margin--vertical--m">2025</h2>
-        <a href="#" class="u-link--no-underline">
+        <a href={routes.itinerary} class="u-link--no-underline">
           <c-card-progress animated class="u-margin--bottom--s" progress="100">
             <img slot="image" src="https://dynamic-media.tacdn.com/media/photo-o/30/4c/52/8e/caption.jpg?w=2400&h=-1&s=1" alt="Imagen sobre Tailandia" width="80" height="80" />
             <p slot="title">Tailandia</p>
@@ -85,7 +86,7 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
           </c-card-progress>
         </a>
         <h2 class="u-text--l u-color--text-light u-margin--vertical--m">2024</h2>
-        <a href="#" class="u-link--no-underline">
+        <a href={routes.itinerary} class="u-link--no-underline">
           <c-card-progress animated class="u-margin--bottom--s" progress="100">
             <img slot="image" src="https://dynamic-media.tacdn.com/media/photo-o/30/4c/52/8e/caption.jpg?w=2400&h=-1&s=1" alt="Imagen sobre Tailandia" width="80" height="80" />
             <p slot="title">Tailandia</p>
@@ -93,7 +94,7 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
             <p slot="status">Completado</p>
           </c-card-progress>
         </a>
-        <a href="#" class="u-link--no-underline">
+        <a href={routes.itinerary} class="u-link--no-underline">
           <c-card-progress animated class="u-margin--bottom--s" progress="100">
             <img slot="image" src="https://dynamic-media.tacdn.com/media/photo-o/30/4c/52/8e/caption.jpg?w=2400&h=-1&s=1" alt="Imagen sobre Tailandia" width="80" height="80" />
             <p slot="title">Tailandia</p>
@@ -102,7 +103,7 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
           </c-card-progress>
         </a>
         <h2 class="u-text--l u-color--text-light u-margin--vertical--m">2023</h2>
-        <a href="#" class="u-link--no-underline">
+        <a href={routes.itinerary} class="u-link--no-underline">
           <c-card-progress animated class="u-margin--bottom--s" progress="100">
             <img slot="image" src="https://dynamic-media.tacdn.com/media/photo-o/30/4c/52/8e/caption.jpg?w=2400&h=-1&s=1" alt="Imagen sobre Tailandia" width="80" height="80" />
             <p slot="title">Tailandia</p>
@@ -110,7 +111,7 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
             <p slot="status">Completado</p>
           </c-card-progress>
         </a>
-        <a href="#" class="u-link--no-underline">
+        <a href={routes.itinerary} class="u-link--no-underline">
           <c-card-progress animated class="u-margin--bottom--s" progress="100">
             <img slot="image" src="https://dynamic-media.tacdn.com/media/photo-o/30/4c/52/8e/caption.jpg?w=2400&h=-1&s=1" alt="Imagen sobre Tailandia" width="80" height="80" />
             <p slot="title">Tailandia</p>
@@ -119,7 +120,7 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
           </c-card-progress>
         </a>
         <h2 class="u-text--l u-color--text-light u-margin--vertical--m">2022</h2>
-        <a href="#" class="u-link--no-underline">
+        <a href={routes.itinerary} class="u-link--no-underline">
           <c-card-progress animated class="u-margin--bottom--s" progress="100">
             <img slot="image" src="https://dynamic-media.tacdn.com/media/photo-o/30/4c/52/8e/caption.jpg?w=2400&h=-1&s=1" alt="Imagen sobre Tailandia" width="80" height="80" />
             <p slot="title">Tailandia</p>
@@ -127,7 +128,7 @@ const countryNames = JSON.stringify(['ES', 'AL', 'CO', 'JP', 'BR'])
             <p slot="status">Completado</p>
           </c-card-progress>
         </a>
-        <a href="#" class="u-link--no-underline">
+        <a href={routes.itinerary} class="u-link--no-underline">
           <c-card-progress animated class="u-margin--bottom--s" progress="100">
             <img slot="image" src="https://dynamic-media.tacdn.com/media/photo-o/30/4c/52/8e/caption.jpg?w=2400&h=-1&s=1" alt="Imagen sobre Tailandia" width="80" height="80" />
             <p slot="title">Tailandia</p>

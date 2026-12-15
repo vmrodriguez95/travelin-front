@@ -1,32 +1,33 @@
 ---
-const { channel = '' } = Astro.props
+import { SIMULATOR_ROUTES } from '@web/utils/navigation.utils'
+import type { AppMenuSection } from '@web/types/navigation'
+
+interface Props {
+  channel?: string
+  active?: AppMenuSection
+}
+
+const { channel = '', active = '' } = Astro.props
+const links = [
+  { section: 'home', href: SIMULATOR_ROUTES.home, title: 'Ir a home', icon: 'home' },
+  { section: 'trips', href: SIMULATOR_ROUTES.tripList, title: 'Ir a viajes', icon: 'map' },
+  { section: 'settings', href: SIMULATOR_ROUTES.profileEdit, title: 'Ir a configuración', icon: 'settings' },
+  { section: 'vault', href: SIMULATOR_ROUTES.vault, title: 'Ir a viajes destacados', icon: 'bookmark' }
+]
 ---
 
 <c-menu channel={channel}>
-  <a slot="logo" href="#">
+  <a slot="logo" href={SIMULATOR_ROUTES.home}>
     <img class="u-image--responsive" src="/images/logo.png" alt="Logo" width="42" height="48" />
   </a>
-  <li slot="links" class="active">
-    <a href="#" title="Ir a home">
-      <e-icon icon="home" size="l"></e-icon>
-    </a>
-  </li>
-  <li slot="links">
-    <a href="#" title="Ir a viajes">
-      <e-icon icon="map" size="l"></e-icon>
-    </a>
-  </li>
-  <li slot="links">
-    <a href="#" title="Ir a configuración">
-      <e-icon icon="settings" size="l"></e-icon>
-    </a>
-  </li>
-  <li slot="links">
-    <a href="#" title="Ir a viajes destacados">
-      <e-icon icon="bookmark" size="l"></e-icon>
-    </a>
-  </li>
-  <a slot="profile" href="#">
+  {links.map((link) => (
+    <li {...{ slot: 'links' }} class={link.section === active ? 'active' : undefined}>
+      <a href={link.href} title={link.title}>
+        <e-icon icon={link.icon} size="l"></e-icon>
+      </a>
+    </li>
+  ))}
+  <a slot="profile" href={SIMULATOR_ROUTES.profile} title="Ir a perfil">
     <img src="https://testingbot.com/free-online-tools/random-avatar/40" alt="Avatar" width="40" height="40">
   </a>
 </c-menu>

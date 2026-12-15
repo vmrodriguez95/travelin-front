@@ -1,27 +1,28 @@
 ---
+import { SIMULATOR_ROUTES as routes } from '@web/utils/navigation.utils'
 import AppMenu from '@web/components/AppMenu.astro'
 const { id } = Astro.props
 ---
 
 <section id={id} class="u-grid-main u-bg--dark" data-component>
   <div class="u-grid-main--sidebar">
-    <AppMenu />
+    <AppMenu active="trips" />
   </div>
   <div class="u-grid-main--main">
-    <c-header heading="Travels" url="#" backA11y="Volver atrás"></c-header>
+    <c-header heading="Travels" url={routes.home} backA11y="Volver atrás"></c-header>
     <section class="ti-trip-list u-grid">
       <div class="u-flex u-flex--align--center u-col-2 u-col-md-6">
         <p class="u-text--l u-color--text-light u-margin--none">179 Viajes</p>
       </div>
       <div class="u-col-2 u-col-md-6 u-text--right">
-        <a href="#">
+        <a href={routes.newTrip}>
           <e-button>
             Añadir viaje
           </e-button>
         </a>
       </div>
       <div class="u-col-4 u-col-md-6 u-col-lg-4 u-col-xl-3">
-        <a href="#">
+        <a href={routes.itinerary}>
           <c-card-image
             image="https://loremflickr.com/800/600/japan"
             name="Japón"
@@ -31,7 +32,7 @@ const { id } = Astro.props
         </a>
       </div>
       <div class="u-col-4 u-col-md-6 u-col-lg-4 u-col-xl-3">
-        <a href="#">
+        <a href={routes.itinerary}>
           <c-card-image
             image="https://loremflickr.com/800/600/jordania"
             name="Jordania"
@@ -41,7 +42,7 @@ const { id } = Astro.props
         </a>
       </div>
       <div class="u-col-4 u-col-md-6 u-col-lg-4 u-col-xl-3">
-        <a href="#">
+        <a href={routes.itinerary}>
           <c-card-image
             image="https://loremflickr.com/800/600/italy"
             name="Dolomitas"
@@ -51,7 +52,7 @@ const { id } = Astro.props
         </a>
       </div>
       <div class="u-col-4 u-col-md-6 u-col-lg-4 u-col-xl-3">
-        <a href="#">
+        <a href={routes.itinerary}>
           <c-card-image
             image="https://loremflickr.com/800/600/thailand"
             name="Tailandia"
@@ -61,7 +62,7 @@ const { id } = Astro.props
         </a>
       </div>
       <div class="u-col-4 u-col-md-6 u-col-lg-4 u-col-xl-3">
-        <a href="#">
+        <a href={routes.itinerary}>
           <c-card-image
             image="https://loremflickr.com/800/600/spain"
             name="Huesca"
@@ -71,7 +72,7 @@ const { id } = Astro.props
         </a>
       </div>
       <div class="u-col-4 u-col-md-6 u-col-lg-4 u-col-xl-3">
-        <a href="#">
+        <a href={routes.itinerary}>
           <c-card-image
             image="https://loremflickr.com/800/600/peru"
             name="Perú"
@@ -81,7 +82,7 @@ const { id } = Astro.props
         </a>
       </div>
       <div class="u-col-4 u-col-md-6 u-col-lg-4 u-col-xl-3">
-        <a href="#">
+        <a href={routes.itinerary}>
           <c-card-image
             image="https://loremflickr.com/800/600/egypt"
             name="Egipto"
@@ -91,7 +92,7 @@ const { id } = Astro.props
         </a>
       </div>
       <div class="u-col-4 u-col-md-6 u-col-lg-4 u-col-xl-3">
-        <a href="#">
+        <a href={routes.itinerary}>
           <c-card-image
             image="https://loremflickr.com/800/600/southafrica"
             name="Africa"
@@ -101,7 +102,7 @@ const { id } = Astro.props
         </a>
       </div>
       <div class="u-col-4 u-col-md-6 u-col-lg-4 u-col-xl-3">
-        <a href="#">
+        <a href={routes.itinerary}>
           <c-card-image
             image="https://loremflickr.com/800/600/eeuu"
             name="Costa Oeste"
