@@ -1,4 +1,5 @@
 ---
+import { SIMULATOR_ROUTES as routes } from '@web/utils/navigation.utils'
 import AppMenu from '@web/components/AppMenu.astro'
 import type { Achievement, AchievementTree } from './achievements.types.ts'
 
@@ -111,10 +112,10 @@ function getAchievementItemClasses(achievement: Achievement) {
 
 <section class="u-grid-main u-bg--dark" data-component>
   <div class="u-grid-main--sidebar">
-    <AppMenu />
+    <AppMenu active="home" />
   </div>
   <div class="u-grid-main--main">
-    <c-header heading="Logros" url="#" backA11y="Volver atrás"></c-header>
+    <c-header heading="Logros" url={routes.home} backA11y="Volver atrás"></c-header>
     <div class="ti-achievements u-grid">
       <div class="ti-achievements__container u-col-4 u-col-md-12">
         <div class="ti-achievements__outstanding">
@@ -138,7 +139,7 @@ function getAchievementItemClasses(achievement: Achievement) {
               {
                 achievement.achievements.map((subAchievement: Achievement) => (
                   <li class="ti-achievements__item u-col-2 u-col-md-4 u-col-lg-6 u-col-xl-4">
-                    <a class={ getAchievementItemClasses(subAchievement) } href="#" title={ `Ver logro ${subAchievement.title}` }>
+                    <a class={ getAchievementItemClasses(subAchievement) } href={ routes.achievement } title={ `Ver logro ${subAchievement.title}` }>
                       <div class="ti-achievement-item__head">
                         {
                           subAchievement.completed && (

@@ -1,4 +1,5 @@
 ---
+import { SIMULATOR_ROUTES as routes } from '@web/utils/navigation.utils'
 import AppMenu from '@web/components/AppMenu.astro'
 import collections from '../../../data/collections.json'
 import type { Poi } from '@ds/types/pois.types'
@@ -28,10 +29,10 @@ const savesForm = JSON.stringify(savesSchema)
 
 <section id={id} class="u-grid-main u-bg--dark" data-component>
   <div class="u-grid-main--sidebar">
-    <AppMenu />
+    <AppMenu active="vault" />
   </div>
   <div class="u-grid-main--main">
-    <c-header heading="Bóveda" url="#" backA11y="Volver atrás"></c-header>
+    <c-header heading="Bóveda" url={routes.home} backA11y="Volver atrás"></c-header>
     <section class="ti-vault">
       {collections.map((collection) => {
         const collectionPois = pois.filter((poi: any) => poi.type === 'poi' && poi.collections?.includes(collection.id))

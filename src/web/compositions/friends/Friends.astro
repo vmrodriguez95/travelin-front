@@ -1,4 +1,5 @@
 ---
+import { SIMULATOR_ROUTES as routes } from '@web/utils/navigation.utils'
 import AppMenu from '@web/components/AppMenu.astro'
 import type { Friend } from '@ds/components/c-friends-list/c-friends-list.types.ts'
 
@@ -54,10 +55,10 @@ const friends: Friend[] = [
 
 <section class="u-grid-main u-bg--dark" data-component>
   <div class="u-grid-main--sidebar">
-    <AppMenu />
+    <AppMenu active="profile" />
   </div>
   <div class="u-grid-main--main">
-    <c-header heading="Amigos" url="#" backA11y="Volver atrás"></c-header>
+    <c-header heading="Amigos" url={routes.profile} backA11y="Volver atrás"></c-header>
     <div class="ti-friends">
       <c-filter filters={ filters } api="/api/friends.json" placeholder="Busca un amigo"></c-filter>
       <c-friends-list>

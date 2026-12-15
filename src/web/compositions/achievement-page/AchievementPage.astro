@@ -1,13 +1,14 @@
 ---
+import { SIMULATOR_ROUTES as routes } from '@web/utils/navigation.utils'
 import AppMenu from '@web/components/AppMenu.astro'
 ---
 
 <section class="u-grid-main u-bg--dark" data-component>
   <div class="u-grid-main--sidebar">
-    <AppMenu />
+    <AppMenu active="home" />
   </div>
   <div class="u-grid-main--main">
-    <c-header heading="Logro" url="#" backA11y="Volver atrás"></c-header>
+    <c-header heading="Logro" url={routes.achievements} backA11y="Volver atrás"></c-header>
     <div class="ti-achievement-page">
       <div class="ti-achievement">
         <div class="ti-achievement__head">
