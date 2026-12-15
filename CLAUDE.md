@@ -26,11 +26,10 @@ Only create a branch when the prompt explicitly asks for it. Never branch on you
 When asked to create one:
 
 - Always branch from `develop`.
-- New feature → `feature/<descriptive-name>`
-- Bug fix → `fix/<descriptive-name>`
-- Refactor → `refactor/<descriptive-name>`
+- The branch prefix is the Conventional Commits type of the change: `feat/`, `fix/`, `refactor/`, `chore/`, `docs/`, `style/`, `perf/`, `test/`, `build/`, `ci/` → `<type>/<descriptive-name>`.
+- Commits follow Conventional Commits: `type(scope): summary`.
 
-Use a concise, professional kebab-case name that describes the change (e.g. `feature/friends-filter`, `fix/notifications-duplicate-list`, `refactor/filter-client-side`).
+Use a concise, professional kebab-case name that describes the change (e.g. `feat/friends-filter`, `fix/notifications-duplicate-list`, `refactor/filter-client-side`).
 
 ## Architecture
 
