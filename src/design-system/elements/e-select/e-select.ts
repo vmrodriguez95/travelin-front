@@ -52,7 +52,7 @@ export class ESelect extends FormElement {
             id=${this.id}
             name=${this.name}
             class="e-select__field"
-            ?readonly=${this.readonly}
+            aria-readonly=${this.readonly ? 'true' : 'false'}
             ?required=${this.required}
             value=${this.value}
             @change=${this._onChange}
@@ -73,8 +73,16 @@ export class ESelect extends FormElement {
     `
   }
 
+  // <select> has no native readonly, so a readonly one puts back its value
+  // instead of taking the user's pick.
   private _onChange(e: Event) {
-    const target = e.target as HTMLInputElement
+    const target = e.target as HTMLSelectElement
+
+    if (this.readonly) {
+      target.value = this.value
+      return
+    }
+
     this.value = target.value
 
     this._touch()
