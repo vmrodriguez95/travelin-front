@@ -20,8 +20,8 @@ Git decisions are yours (files, branch, type, scope, number of commits, messages
 ## Conventions
 
 - `develop` is the integration branch: never commit to it or to `main`.
-- Branches always from `develop`, as in CLAUDE.md: `feature/<name>` for a new feature, `fix/<name>` for a bug fix, `refactor/<name>` for a refactor. Concise kebab-case describing the change, like the history: `feature/friends-filter`, `fix/notifications-duplicate-list`, `refactor/filter-client-side`. Never overwrite an existing branch.
-- Commits: `type(scope): summary`, type one of `feat`, `fix`, `refactor`, `style`, `docs`, `chore`. The scope is the tag of the element or component (`c-card-poi`, `e-fetch`, `c-voucher-reader`) or the area (`forms`, `simulator`, `vault`, `profile`, `docs`, `claude` for `.claude/`); reuse the form in `git log --oneline -40 develop`.
+- Branches always from `develop`, as in CLAUDE.md: `<type>/<kebab-case>`, where type is one of `feat`, `fix`, `refactor`, `chore`, `docs`, `style`, `perf`, `test`, `build`, `ci` and matches the type of the main commit (e.g. `feat/friends-filter`, `chore/claude-spec-agents`). Never `feature/` or `claude/`. Concise kebab-case describing the change. Never overwrite an existing branch.
+- Commits: `type(scope): summary`, type one of `feat`, `fix`, `refactor`, `chore`, `docs`, `style`, `perf`, `test`, `build`, `ci`. The scope is the tag of the element or component (`c-card-poi`, `e-fetch`, `c-voucher-reader`) or the area (`forms`, `simulator`, `vault`, `profile`, `docs`, `claude` for `.claude/`); reuse the form in `git log --oneline -40 develop`.
 - Summary: imperative, lowercase, no final period, at most ~72 characters, describing the effect, not the file: `feat(c-card-poi): show menu when card is active`.
 - Body: plain prose or dashes, lines of ~72 characters, saying what changes and why and what the diff doesn't show. No filler, no "This commit…".
 - PRs go to `develop` and are merged with a merge commit, so every commit must stand on its own and build.
