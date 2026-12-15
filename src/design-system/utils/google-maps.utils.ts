@@ -38,10 +38,14 @@ export function loadGoogleMapsApi(apiKey: string) {
     script.id = 'google-maps-api'
     script.async = true
     script.defer = true
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&loading=async&callback=__travelinGoogleMapsInit`
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&loading=async&callback=__travelinGoogleMapsInit`
+    // A failed script is removed so the next attempt adds a fresh one instead
+    // of waiting for a load event that will never come.
     script.onerror = () => {
-      reject(new Error('Google Maps API failed to load'))
+      script.remove()
+      delete window.__travelinGoogleMapsInit
       googleMapsPromise = null
+      reject(new Error('Google Maps API failed to load'))
     }
 
     document.head.appendChild(script)
