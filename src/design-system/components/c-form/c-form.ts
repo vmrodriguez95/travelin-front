@@ -96,6 +96,11 @@ export class CForm extends LitElement {
 
   private _workingData: FormSchema | null = null
 
+  // The block being edited in each repeater, as it was before the edit, so
+  // cancelling can put it back. null marks a block added in this edit, which
+  // cancelling removes.
+  private _editSnapshots = new WeakMap<FormArraySection, FormBlock | null>()
+
   // Rebuilt on every render, so dependency lookups are cached for one paint.
   private _dependencies!: FormDependencyResolver
 
@@ -276,6 +281,7 @@ export class CForm extends LitElement {
 
     section.fields.push(createBlock(section))
     section.editingElementIdx = section.fields.length - 1
+    this._editSnapshots.set(section, null)
     this.requestUpdate()
   }
 
@@ -305,7 +311,7 @@ export class CForm extends LitElement {
     // validated: there is nothing to keep, and nothing to complain about.
     if (block && !blockHasAnyValue(block)) {
       section.fields?.splice(index, 1)
-      delete section.editingElementIdx
+      this._endEdit(section)
 
       this.requestUpdate()
       return
@@ -316,19 +322,60 @@ export class CForm extends LitElement {
     // field can be stopped from being submitted empty.
     if (!this._isBlockValid(ev)) return
 
-    delete section.editingElementIdx
+    this._endEdit(section)
 
     this.requestUpdate()
   }
 
   private _editBlock(section: FormArraySection, index: number) {
+    const block = section.fields?.[index]
+
+    if (!block) return
+
     section.editingElementIdx = index
+    this._editSnapshots.set(section, window.structuredClone(block))
     this.requestUpdate()
   }
 
-  private _removeBlock(fields: Array<FormBlock>, index: number) {
-    fields.splice(index, 1)
+  // Cancelling puts back the block as it was before the edit, or drops it if
+  // it was added in this edit.
+  private _cancelBlock(section: FormArraySection) {
+    const index = section.editingElementIdx
+    const fields = section.fields
+
+    if (index === undefined || !fields?.[index]) return
+
+    const snapshot = this._editSnapshots.get(section)
+
+    if (snapshot) {
+      fields[index] = snapshot
+    } else {
+      fields.splice(index, 1)
+    }
+
+    this._endEdit(section)
     this.requestUpdate()
+  }
+
+  // Removing a block shifts the ones after it, so the index of the block being
+  // edited has to follow; removing that very block ends the edit.
+  private _removeBlock(section: FormArraySection, index: number) {
+    const editing = section.editingElementIdx
+
+    section.fields?.splice(index, 1)
+
+    if (editing === index) {
+      this._endEdit(section)
+    } else if (editing !== undefined && editing > index) {
+      section.editingElementIdx = editing - 1
+    }
+
+    this.requestUpdate()
+  }
+
+  private _endEdit(section: FormArraySection) {
+    delete section.editingElementIdx
+    this._editSnapshots.delete(section)
   }
 
   // Rendering
@@ -371,7 +418,7 @@ export class CForm extends LitElement {
           <button class="c-form__repeater__action" type="button" @click=${(ev: MouseEvent) => this._confirmBlock(ev, section)} aria-label=${section.confirmLabel ?? 'Confirmar cambios'}>
             <e-icon icon="check" size="s"></e-icon>
           </button>
-          <button class="c-form__repeater__action" type="button" @click=${() => this._removeBlock(fields, index)} aria-label=${section.cancelLabel ?? 'Cancelar cambios'}>
+          <button class="c-form__repeater__action" type="button" @click=${() => this._cancelBlock(section)} aria-label=${section.cancelLabel ?? 'Cancelar cambios'}>
             <e-icon icon="remove" size="m"></e-icon>
           </button>
         </div>
@@ -444,7 +491,7 @@ export class CForm extends LitElement {
             </button>
           `)}
           ${when(section.canRemove, () => html`
-            <button class="c-form__resume__action" type="button" @click=${() => this._removeBlock(fields, index)} aria-label=${section.removeLabel ?? 'Eliminar elemento'}>
+            <button class="c-form__resume__action" type="button" @click=${() => this._removeBlock(section, index)} aria-label=${section.removeLabel ?? 'Eliminar elemento'}>
               <e-icon icon="delete" size="m"></e-icon>
             </button>
           `)}
