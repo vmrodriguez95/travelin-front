@@ -46,11 +46,14 @@ export class SimpleRequestController implements ReactiveController {
     // TODO: cambiar `query` por un nombre de parámetro variable y permitir varios parámetros en la query
     const cacheKey = `${path}?query=${query.trim()}`
 
+    // A new query always supersedes the one in flight, even when it is
+    // answered from the cache: otherwise the older response could land later
+    // and overwrite this one.
+    this.abort()
+
     if (this.cache.has(cacheKey)) {
       return this.cache.get(cacheKey) as T
     }
-
-    this.abort()
 
     const currentRequestId = ++this.requestId
 
