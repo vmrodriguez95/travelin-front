@@ -1,9 +1,12 @@
-import { LitElement, html, css, unsafeCSS } from 'lit'
+import { LitElement, html, css, unsafeCSS, type PropertyValues } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
 import { map } from 'lit/directives/map.js'
 
 // Types
 import type { Filter, FilterChangeDetail } from './c-filter.types'
+
+// Controllers
+import { ChannelController } from '@ds/controllers/channel.controller'
 
 // Requests
 import { SimpleGetClient } from '@ds/requests/index.ts'
@@ -12,6 +15,7 @@ import { SimpleGetClient } from '@ds/requests/index.ts'
 import { debounce } from '../../utils/action.utils.ts'
 import { filterCollection } from '../../utils/filter.utils.ts'
 import { isSilentRequestError } from '../../utils/request.utils.ts'
+import { FILTER_CHANGE_EVENT } from '@ds/utils/poi-channel.utils'
 
 // Styles
 import styles from './c-filter.style.scss?inline'
@@ -25,7 +29,12 @@ export class CFilter extends LitElement {
 
   @property({ type: Array}) filters: Array<Filter> = []
 
-  @state() active!: Filter
+  // Pairs this filter with the list it drives, so two filter/list pairs on
+  // the same page do not hear each other.
+  @property({ type: String }) channel = ''
+
+  // Undefined while there are no filters: only the search applies then.
+  @state() active?: Filter
 
   @state() query = ""
 
@@ -42,12 +51,16 @@ export class CFilter extends LitElement {
 
   private _debouncedApply = debounce(() => this._apply(), 300)
 
+  private _channel = new ChannelController(this, () => this.channel, {})
+
   static styles = css`${unsafeCSS(styles)}`
 
-  connectedCallback(): void {
-    super.connectedCallback()
-
-    this.active = this.getDefaultFilter()
+  // The filters may arrive after the element connects, or change later: the
+  // active one is picked again whenever it is no longer among them.
+  protected willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('filters') && !this.filters.includes(this.active as Filter)) {
+      this.active = this.getDefaultFilter()
+    }
   }
 
   disconnectedCallback(): void {
@@ -77,7 +90,7 @@ export class CFilter extends LitElement {
               <button
                 type="button"
                 class="c-filter__button"
-                ?active=${this.active.value === filter.value}
+                ?active=${this.active?.value === filter.value}
                 @click=${() => this._onFilter(filter)}
               >
                 <e-icon icon=${filter.icon} size="s"></e-icon>
@@ -97,7 +110,7 @@ export class CFilter extends LitElement {
   }
 
   private _onFilter(filter: Filter) {
-    if (this.active.value === filter.value) return
+    if (this.active?.value === filter.value) return
 
     this.active = filter
 
@@ -138,16 +151,24 @@ export class CFilter extends LitElement {
   private async _apply() {
     await this._load()
 
-    const data = filterCollection(this._items, this.query, this.active.value)
+    const filter = this.active?.value ?? ''
+    const detail: FilterChangeDetail = {
+      data: filterCollection(this._items, this.query, filter),
+      query: this.query.trim(),
+      filter
+    }
 
+    this._channel.dispatch<FilterChangeDetail>(FILTER_CHANGE_EVENT, detail)
+
+    // Also announced on the DOM for listeners outside the design system.
     this.dispatchEvent(new CustomEvent<FilterChangeDetail>('filter:change', {
-      detail: { data, query: this.query.trim(), filter: this.active.value },
+      detail,
       bubbles: true,
       composed: true
     }))
   }
 
-  getDefaultFilter() {
+  getDefaultFilter(): Filter | undefined {
     return this.filters.find((filter) => filter.default) || this.filters[0]
   }
 }

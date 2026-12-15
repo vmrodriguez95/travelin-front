@@ -60,8 +60,8 @@ const friends: Friend[] = [
   <div class="u-grid-main--main">
     <c-header heading="Amigos" url={routes.profile} backA11y="Volver atrás"></c-header>
     <div class="ti-friends">
-      <c-filter filters={ filters } api="/api/friends.json" placeholder="Busca un amigo"></c-filter>
-      <c-friends-list>
+      <c-filter filters={ filters } api="/api/friends.json" placeholder="Busca un amigo" channel="friends"></c-filter>
+      <c-friends-list channel="friends">
         <ul class="ti-friends__list">
           {
             friends.map((friend) => (
