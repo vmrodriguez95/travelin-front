@@ -1,6 +1,4 @@
 ---
-import '@ds/elements'
-
 import { getIcon } from '@web/registry/icons'
 import { elements } from '@web/registry/elements'
 import { components } from '@web/registry/components'
@@ -23,8 +21,9 @@ import '@web/styles/index.scss'
     <title>Travel In - Design System</title>
     <link rel="icon" type="image/png" href="/images/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script type="module" src="/src/design-system/elements/index.ts"></script>
-    <script type="module" src="/src/design-system/components/index.ts"></script>
+    <script>
+      import '@ds/register'
+    </script>
   </head>
   <body class="ti-layout">
     <Toast />

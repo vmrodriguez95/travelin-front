@@ -61,7 +61,7 @@ src/
 
 ### Design system internals (`src/design-system/`)
 
-All components are **Lit web components** (`LitElement`, TypeScript decorators). The library auto-registers everything via glob imports in `index.ts`:
+All components are **Lit web components** (`LitElement`, TypeScript decorators). Everything is auto-registered via glob imports in `register.ts`, which both the library entry (`index.ts`) and the docs site layouts import:
 
 ```ts
 import.meta.glob('./components/c-*/c-*.ts', { eager: true })
