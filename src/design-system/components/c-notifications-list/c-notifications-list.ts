@@ -1,12 +1,14 @@
 import { html } from 'lit'
 import { customElement } from 'lit/decorators.js'
-import { unsafeHTML } from 'lit/directives/unsafe-html.js'
 
 // Types
 import type { Notification } from './c-notifications-list.types'
 
 // Abstracts
 import { FilteredListBase } from '@ds/abstracts/filtered-list.base'
+
+// Utils
+import { renderRichText } from '@ds/utils/rich-text.utils'
 
 @customElement('c-notifications-list')
 export class CNotificationsList extends FilteredListBase<Notification> {
@@ -40,7 +42,7 @@ export class CNotificationsList extends FilteredListBase<Notification> {
             ` : ''}
             <span class="ti-notification-item__text">${notification.name}</span>
           </div>
-          <p class="ti-notification-item__text">${unsafeHTML(notification.text)}</p>
+          <p class="ti-notification-item__text">${renderRichText(notification.text)}</p>
           <p class="ti-notification-item__date">${notification.date}</p>
           ${notification.confirm ? html`
             <div class="ti-notification-item__actions">

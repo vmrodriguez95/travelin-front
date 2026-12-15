@@ -1,7 +1,6 @@
 import { LitElement, html, css, unsafeCSS, type PropertyValues } from 'lit'
 import { customElement, property, query, state } from 'lit/decorators.js'
 import { when } from 'lit/directives/when.js'
-import { unsafeHTML } from 'lit/directives/unsafe-html.js'
 
 // Controllers
 import { ChannelController } from '@ds/controllers/channel.controller'
@@ -11,6 +10,7 @@ import { SimpleGetClient } from '@ds/requests/index'
 
 // Utils
 import { PDF_MAX_SIZE } from '@ds/utils/variables'
+import { renderRichText } from '@ds/utils/rich-text.utils'
 import { buildVoucherEndpoint } from '@ds/components/c-voucher-reader/utils/voucher-endpoint.utils'
 import { FORM_FILL_EVENT, TAB_SELECT_EVENT, type FormFillEventDetail, type TabSelectEventDetail } from '@ds/utils/poi-channel.utils'
 
@@ -88,7 +88,7 @@ export class CVoucherReader extends LitElement {
         `)}
 
         ${when(this._status === 'error', () => html`
-          <p class="c-voucher-reader__status c-voucher-reader__status--error">${unsafeHTML(this.errorMessages?.[this._errorCode] ?? '')}</p>
+          <p class="c-voucher-reader__status c-voucher-reader__status--error">${renderRichText(this.errorMessages?.[this._errorCode])}</p>
         `)}
 
         <c-modal class="c-voucher-reader__modal" close="Cancelar lectura" @modal-close=${this._onModalClose}>
