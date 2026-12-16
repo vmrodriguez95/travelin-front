@@ -5,6 +5,9 @@ import { when } from 'lit/directives/when.js'
 // Types
 import type { TransportPerson, TransportSegment } from '@ds/types/pois.types'
 
+// Utils
+import { printDate, printTime } from '@ds/utils/date-format.utils'
+
 import styles from './e-ticket.style.scss?inline'
 
 @customElement('e-ticket')
@@ -18,6 +21,20 @@ export class ETicket extends LitElement {
 
   @property({ type: Object }) passenger: TransportPerson | null = null
 
+  // Visible texts, overridable from the page
+
+  @property({ type: String, attribute: 'passenger-label' }) passengerLabel = 'Pasajero'
+
+  @property({ type: String, attribute: 'terminal-label' }) terminalLabel = 'Terminal'
+
+  @property({ type: String, attribute: 'gate-label' }) gateLabel = 'Puerta'
+
+  @property({ type: String, attribute: 'seat-label' }) seatLabel = 'Asiento'
+
+  @property({ type: String, attribute: 'share-label' }) shareLabel = 'Compartir'
+
+  @property({ type: String, attribute: 'wallet-label' }) walletLabel = 'Añadir a la cartera'
+
   render() {
     if (this.data === null) return ''
 
@@ -30,7 +47,7 @@ export class ETicket extends LitElement {
           ${this.data.class ? html`<p class="e-ticket__class">${this.data.class}</p>` : ''}
         </div>
         <div class="e-ticket__passenger">
-          <p class="e-ticket__text">Passenger</p>
+          <p class="e-ticket__text">${this.passengerLabel}</p>
           <p class="e-ticket__name">${this.passenger?.name}</p>
         </div>
         <div class="e-ticket__row">
@@ -51,19 +68,19 @@ export class ETicket extends LitElement {
         <div class="e-ticket__row">
           <div class="e-ticket__column">
             <div class="e-ticket__box">
-              <p class="e-ticket__text">Terminal</p>
+              <p class="e-ticket__text">${this.terminalLabel}</p>
               <p class="e-ticket__big">${this.data.origin.platform ? this.data.origin.platform : '---'}</p>
             </div>
           </div>
           <div class="e-ticket__column">
             <div class="e-ticket__box">
-              <p class="e-ticket__text">Gate</p>
+              <p class="e-ticket__text">${this.gateLabel}</p>
               <p class="e-ticket__big">${this.data.origin.gate ? this.data.origin.gate : '---'}</p>
             </div>
           </div>
           <div class="e-ticket__column">
             <div class="e-ticket__box">
-              <p class="e-ticket__text">Seat</p>
+              <p class="e-ticket__text">${this.seatLabel}</p>
               <p class="e-ticket__big">${this.passenger && this.passenger.seat ? this.passenger.seat : '---'}</p>
             </div>
           </div>
@@ -71,11 +88,11 @@ export class ETicket extends LitElement {
         ${when(this.data.qr, () => html`
           <div class="e-ticket__qr"></div>
           <div class="e-ticket__actions">
-              <e-button color="secondary" ariaLabel="Share Pass">
-                <e-icon icon="share" size="m"></e-icon> Share Pass
+              <e-button color="secondary" aria-label=${this.shareLabel}>
+                <e-icon icon="share" size="m"></e-icon> ${this.shareLabel}
               </e-button>
-              <e-button ariaLabel="Add to wallet">
-                <e-icon icon="add-circle" size="m"></e-icon> Add to wallet
+              <e-button aria-label=${this.walletLabel}>
+                <e-icon icon="add-circle" size="m"></e-icon> ${this.walletLabel}
               </e-button>
           </div>
         `)}
@@ -83,14 +100,16 @@ export class ETicket extends LitElement {
     `
   }
 
+  // The API sends wall-clock date-times, printed as they come regardless of
+  // the browser's time zone.
   private _printDateWithFormat(stringDate: string = '') {
-    if (stringDate === '') return '--:--'
+    const time = printTime(stringDate)
 
-    const date = new Date(stringDate)
+    if (!time) return html`<p class="e-ticket__big">--:--</p>`
 
     return html`
-      <p class="e-ticket__big">${date.getHours()}:${date.getMinutes()}</p>
-      <p class="e-ticket__text">${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}</p>
+      <p class="e-ticket__big">${time}</p>
+      <p class="e-ticket__text">${printDate(stringDate)}</p>
     `
   }
 }
