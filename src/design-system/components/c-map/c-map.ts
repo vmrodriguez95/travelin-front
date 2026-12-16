@@ -12,8 +12,6 @@ import { ChannelController } from '@ds/controllers/channel.controller'
 // Utils
 import { loadGoogleMapsApi } from '@ds/utils/google-maps.utils'
 import { getIconSvg } from '@ds/utils/icon.utils'
-import { BreakpointObserver } from '@ds/utils/breakpoint.utils'
-import type { Breakpoint } from '@ds/utils/breakpoint.types'
 import {
   DAY_ACTIVE_EVENT,
   DAY_HOVER_CLEAR_EVENT,
@@ -67,8 +65,6 @@ export class CMap extends LitElement {
 
   _selectedZoom = 15
 
-  _defaultShowSearch = false
-
   _google: any = null
 
   _mapsLibrary: any = null
@@ -106,13 +102,11 @@ export class CMap extends LitElement {
 
   _hoveredDay = -1
 
-  _markersCommonId = ''
-
   _activeValue = ''
 
-  _isMobile = false
-
-  private _unsubscribeBreakpoint: (() => void) | null = null
+  // Whether the last render showed the interactive map (rather than the
+  // embed), to notice when the viewport element is swapped.
+  private _isInteractive = false
 
   _markerStates = new Map<string, string>()
 
@@ -160,15 +154,12 @@ export class CMap extends LitElement {
     this._initialLongitude = this.longitude
     this._initialZoom = this.zoom
 
-    this._unsubscribeBreakpoint = BreakpointObserver.instance.subscribe(this._onBreakpointChange)
 
     this._activateFullHeight()
   }
 
   disconnectedCallback() {
     this._removeResizeHandler()
-    this._unsubscribeBreakpoint?.()
-    this._unsubscribeBreakpoint = null
 
     super.disconnectedCallback()
   }
@@ -176,9 +167,38 @@ export class CMap extends LitElement {
   // The first update already reports `markers`, `latitude` and `longitude`
   // as changed, so this also covers the initial setup.
   protected updated(changedProperties: PropertyValues<this>) {
+    this._onViewportSwap()
+
     if (changedProperties.has('markers') || changedProperties.has('latitude') || changedProperties.has('longitude')) {
       this._setupMap()
     }
+  }
+
+  // Losing every marker swaps the map canvas for the embed iframe, and getting
+  // one back renders a new, empty canvas. The old map stays bound to the
+  // removed element, so it is dropped here and _setupMap builds a new one.
+  // The full-height listener is moved to the new viewport as well.
+  private _onViewportSwap() {
+    const isInteractive = this._hasInteractiveMarkers()
+
+    if (isInteractive === this._isInteractive) return
+
+    this._isInteractive = isInteractive
+
+    if (!isInteractive) this._resetMap()
+
+    this._activateFullHeight()
+  }
+
+  private _resetMap() {
+    this._markerInstances.forEach((markerInstance) => {
+      markerInstance.map = null
+    })
+
+    this._markerInstances.clear()
+    this._markerStates.clear()
+    this._map = null
+    this._mapReady = null
   }
 
   render() {
@@ -204,15 +224,6 @@ export class CMap extends LitElement {
         }
       </div>
     `
-  }
-
-  private _onBreakpointChange = (breakpoint: Breakpoint) => {
-    const isMobile = breakpoint !== 'xl'
-
-    if (isMobile === this._isMobile) return
-
-    this._isMobile = isMobile
-    this._syncMarkers()
   }
 
   private _getViewportStyle() {
@@ -300,11 +311,6 @@ export class CMap extends LitElement {
       streetViewControl: false,
       fullscreenControl: false
     })
-
-    this._map.addListener('click', (ev: any) => {
-      console.log('Click', ev)
-      console.log('LatLng', ev.latLng.toJSON())
-    })
   }
 
   // Only the list changes here: the update it triggers syncs the map, and
@@ -321,22 +327,13 @@ export class CMap extends LitElement {
     }
   }
 
-  private _displayedMarkers(): Array<MapMarker> {
-    if (this._isMobile && this._markersCommonId) {
-      const markers = this.markers.filter((marker) => marker.id === this._markersCommonId)
-      return markers.length ? markers : this.markers
-    }
-
-    return this.markers
-  }
-
   // Reconciles the map with `markers` by id: instances that left the list
   // are dropped, new ones are created, the rest only get their style refreshed
   // when their state changed. Nothing is torn down to be rebuilt.
   private _syncMarkers() {
     if (!this._map) return
 
-    const displayed = this._displayedMarkers()
+    const displayed = this.markers
     const displayedIds = new Set(displayed.map((marker) => marker.id))
 
     this._markerInstances.forEach((markerInstance, id) => {
@@ -430,7 +427,7 @@ export class CMap extends LitElement {
   private _refreshMarkerStyles() {
     if (!this._map || !this._markerLibrary || !this._markerInstances.size) return
 
-    this._displayedMarkers().forEach((marker) => this._refreshMarkerStyle(marker))
+    this.markers.forEach((marker) => this._refreshMarkerStyle(marker))
   }
 
   // The content is only rebuilt when the marker changes state; a hover over
@@ -580,6 +577,10 @@ export class CMap extends LitElement {
 
     this._mapsLibrary = mapsLibrary
     this._markerLibrary = markerLibrary
+
+    // The markers may have gone while the libraries loaded, taking this
+    // canvas with them: the next sync starts again on the new one.
+    if (!container.isConnected) return
 
     this._createMap(container)
   }
