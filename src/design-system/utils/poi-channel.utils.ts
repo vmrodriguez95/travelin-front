@@ -1,4 +1,5 @@
 import type { Note, Poi, PoiHotel, PoiTransport, Reminder, Place } from '@ds/types/pois.types'
+import type { FilterChangeDetail } from '@ds/components/c-filter/c-filter.types'
 
 export const POI_SELECT_EVENT = 'poi-select'
 export const POI_CLEAR_EVENT = 'poi-clear'
@@ -15,6 +16,7 @@ export const FORM_MODIFY_FIELDS_EVENT = 'form-modify-fields'
 export const FORM_FILL_EVENT = 'form-fill'
 export const FORM_SUBMIT_SUCCESS_EVENT = 'form-submit-success'
 export const TAB_SELECT_EVENT = 'tab-select'
+export const FILTER_CHANGE_EVENT = 'filter-change'
 
 export type PoiChannelData = Poi | PoiHotel | PoiTransport | Reminder | Note | Place
 
@@ -100,6 +102,7 @@ export interface ChannelEventMap {
   [FORM_FILL_EVENT]: FormFillEventDetail
   [FORM_SUBMIT_SUCCESS_EVENT]: FormSubmitSuccessEventDetail
   [TAB_SELECT_EVENT]: TabSelectEventDetail
+  [FILTER_CHANGE_EVENT]: FilterChangeDetail
 }
 
 const channels = new Map<string, EventTarget>()

@@ -2,17 +2,26 @@ import { LitElement, html, type PropertyValues, type TemplateResult } from 'lit'
 import { property, state } from 'lit/decorators.js'
 import { map } from 'lit/directives/map.js'
 
+// Controllers
+import { ChannelController } from '@ds/controllers/channel.controller'
+
+// Utils
+import { FILTER_CHANGE_EVENT } from '@ds/utils/poi-channel.utils'
+
 // Types
 import type { FilterChangeDetail } from '@ds/components/c-filter/c-filter.types'
 
-// A list rendered by the server that a c-filter on the same page takes over:
-// the markup stays untouched until the first `filter:change`, then Lit
+// A list rendered by the server that the c-filter on its channel takes over:
+// the markup stays untouched until the first filter change, then Lit
 // renders the filtered items in its place. Subclasses render one item and
 // name the list.
 export abstract class FilteredListBase<T> extends LitElement {
 
   // Endpoint the item actions (accept, reject, delete) talk to.
   @property({ type: String }) action = '/api/poi.json'
+
+  // The channel of the c-filter that drives this list.
+  @property({ type: String }) channel = ''
 
   @state() protected _items?: Array<T>
 
@@ -26,28 +35,18 @@ export abstract class FilteredListBase<T> extends LitElement {
 
   protected abstract _renderItem(item: T): TemplateResult
 
-  private _onFilterChange = (ev: Event) => {
-    this._items = (ev as CustomEvent<FilterChangeDetail>).detail.data as Array<T>
-  }
+  private _channel = new ChannelController(this, () => this.channel, {
+    [FILTER_CHANGE_EVENT]: (detail: FilterChangeDetail) => {
+      this._items = detail.data as Array<T>
+    }
+  })
 
   // Light DOM so the global `ti-*` composition styles apply to the list.
   createRenderRoot() {
     return this
   }
 
-  connectedCallback(): void {
-    super.connectedCallback()
-
-    document.addEventListener('filter:change', this._onFilterChange)
-  }
-
-  disconnectedCallback(): void {
-    super.disconnectedCallback()
-
-    document.removeEventListener('filter:change', this._onFilterChange)
-  }
-
-  // `_items` stays undefined until the first `filter:change`.
+  // `_items` stays undefined until the first filter change.
   shouldUpdate(): boolean {
     return this._items !== undefined
   }

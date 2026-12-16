@@ -81,8 +81,8 @@ const notifications: Notification[] = [
   <div class="u-grid-main--main">
     <c-header heading="Notificaciones" url={routes.home} backA11y="Volver atrás"></c-header>
     <div class="ti-notifications">
-      <c-filter filters={ filters } api="/api/notifications.json" placeholder="Busca una notificación"></c-filter>
-      <c-notifications-list>
+      <c-filter filters={ filters } api="/api/notifications.json" placeholder="Busca una notificación" channel="notifications"></c-filter>
+      <c-notifications-list channel="notifications">
         <ul class="ti-notifications__list">
           {
             notifications.map((notification) => (
