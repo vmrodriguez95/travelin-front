@@ -1,5 +1,5 @@
 import { html, css, unsafeCSS } from 'lit'
-import { customElement, property, query } from 'lit/decorators.js'
+import { customElement, property, query, state } from 'lit/decorators.js'
 import { when } from 'lit/directives/when.js'
 import { live } from 'lit/directives/live.js'
 import { classMap } from 'lit/directives/class-map.js'
@@ -32,12 +32,16 @@ export class EInput extends FormElement {
 
   @query('input') _input!: HTMLInputElement
 
-  _isPasswordField = false
+  // Showing the password swaps only the rendered input type, so `type` keeps
+  // saying this is a password field however many times it is toggled.
+  @state() private _showPassword = false
 
-  connectedCallback(): void {
-    super.connectedCallback()
+  private get _isPasswordField() {
+    return this.type === 'password'
+  }
 
-    this._isPasswordField = this.type === 'password'
+  private get _inputType() {
+    return this._isPasswordField && this._showPassword ? 'text' : this.type
   }
 
   protected override _getAnchorElement(): HTMLElement {
@@ -86,20 +90,20 @@ export class EInput extends FormElement {
             id=${this.id}
             name=${this.name}
             class="e-input__field"
-            type=${this.type}
+            type=${this._inputType}
             autocomplete=${this.autocomplete}
             placeholder=${this.placeholder}
             ?readonly=${this.readonly}
             ?required=${this.required}
-            .minlength=${this.minlength}
-            .maxlength=${this.maxlength}
+            .minLength=${this.minlength}
+            .maxLength=${this.maxlength}
             .value=${live(this.value)}
             @input=${this._onInput}
             @blur=${this._onBlur}
           />
           ${when(this._isPasswordField, () => html`
-            <button class="e-input__show-password" type="button" @click=${this._onShowPassword} aria-label=${this.type === 'password' ? this.a11y?.showPassword : this.a11y?.hidePassword}>
-              <e-icon icon="${this.type === 'password' ? 'eye' : 'eye-off'}" size="m"></e-icon>
+            <button class="e-input__show-password" type="button" @click=${this._onShowPassword} aria-label=${this._showPassword ? this.a11y?.hidePassword : this.a11y?.showPassword}>
+              <e-icon icon="${this._showPassword ? 'eye-off' : 'eye'}" size="m"></e-icon>
             </button>
           `)}
           ${when(this.value, () => html`
@@ -137,7 +141,7 @@ export class EInput extends FormElement {
   }
 
   private _onShowPassword() {
-    this.type = this.type === 'password' ? 'text' : 'password'
+    this._showPassword = !this._showPassword
   }
 
   private _getCurrentValue() {
